@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AirHub</string>
+    <string name="auth_title">Welcome to AirHub</string>
+    <string name="auth_subtitle">End-to-end encrypted messaging, multi-device HD calls, communities, and instant lockscreen alerts.</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="sign_out_cta">Sign Out</string>
+    <string name="permissions_popup_title">Stay Connected to Calls &amp; Chats</string>
+    <string name="permissions_popup_body">Allow notifications and call wake-up so AirHub can ring immediately when friends call or send you a message.</string>
+</resources>

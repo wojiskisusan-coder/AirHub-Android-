@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Zoomed-out AirHub Messages speech-bubbles vector centered cleanly inside the 48dp visual safe zone of 108dp adaptive canvas -->
+    <group
+        android:translateX="29"
+        android:translateY="29"
+        android:scaleX="0.09765625"
+        android:scaleY="0.09765625">
+        <!-- Back speech bubble -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillAlpha="0.34"
+            android:pathData="M188,110 h178 c28,0 50,22 50,50 v108 c0,28 -22,50 -50,50 h-20 l30,42 -68,-42 H188 c-28,0 -50,-22 -50,-50 V160 c0,-28 22,-50 50,-50 z" />
+        <!-- Front speech bubble -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M142,152 h186 c28,0 50,22 50,50 v112 c0,28 -22,50 -50,50 H174 l-64,46 16,-54 c-20,-9 -34,-28 -34,-42 V202 c0,-28 22,-50 50,-50 z" />
+        <!-- Crisp message bars inside front bubble -->
+        <path
+            android:fillColor="#FF1A73E8"
+            android:pathData="M159,216 h152 a11,11 0 0,1 11,11 v0 a11,11 0 0,1 -11,11 h-152 a11,11 0 0,1 -11,-11 v0 a11,11 0 0,1 11,-11 z" />
+        <path
+            android:fillColor="#FF3B82F6"
+            android:fillAlpha="0.72"
+            android:pathData="M159,254 h110 a11,11 0 0,1 11,11 v0 a11,11 0 0,1 -11,11 h-110 a11,11 0 0,1 -11,-11 v0 a11,11 0 0,1 11,-11 z" />
+        <path
+            android:fillColor="#FF60A5FA"
+            android:fillAlpha="0.55"
+            android:pathData="M159,292 h66 a11,11 0 0,1 11,11 v0 a11,11 0 0,1 -11,11 h-66 a11,11 0 0,1 -11,-11 v0 a11,11 0 0,1 11,-11 z" />
+    </group>
+</vector>

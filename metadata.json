@@ -1,0 +1,6 @@
+{
+  "name": "AirHub",
+  "description": "100% native Kotlin & Jetpack Compose AirHub (RelayLine) encrypted messaging, multi-party WebRTC calling, communities, and push alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
