@@ -70,15 +70,37 @@ class CallTransportManager(context: Context) {
     private val http = OkHttpClient.Builder().connectTimeout(8, TimeUnit.SECONDS).build()
     private val audioManager = appContext.getSystemService(Context.AUDIO_SERVICE) as AudioManager
 
-    val eglBase: EglBase = EglBase.create()
+    val eglBase: EglBase by lazy {
+        try {
+            PeerConnectionFactory.initialize(
+                PeerConnectionFactory.InitializationOptions.builder(appContext)
+                    .setEnableInternalTracer(false)
+                    .createInitializationOptions()
+            )
+        } catch (e: Throwable) {
+            Log.w("CallTransport", "WebRTC early init: ${e.message}")
+        }
+        try {
+            EglBase.create()
+        } catch (e: Throwable) {
+            Log.e("CallTransport", "EglBase creation failed, retrying plain config", e)
+            try {
+                EglBase.createEgl10(EglBase.CONFIG_PLAIN)
+            } catch (_: Throwable) {
+                EglBase.create()
+            }
+        }
+    }
     val eglBaseContext: EglBase.Context get() = eglBase.eglBaseContext
 
     private val factory: PeerConnectionFactory by lazy {
-        PeerConnectionFactory.initialize(
-            PeerConnectionFactory.InitializationOptions.builder(appContext)
-                .setEnableInternalTracer(false)
-                .createInitializationOptions()
-        )
+        try {
+            PeerConnectionFactory.initialize(
+                PeerConnectionFactory.InitializationOptions.builder(appContext)
+                    .setEnableInternalTracer(false)
+                    .createInitializationOptions()
+            )
+        } catch (_: Throwable) {}
         val adm = JavaAudioDeviceModule.builder(appContext)
             .setUseHardwareAcousticEchoCanceler(true)
             .setUseHardwareNoiseSuppressor(true)

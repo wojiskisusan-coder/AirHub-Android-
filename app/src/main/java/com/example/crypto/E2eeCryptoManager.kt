@@ -94,7 +94,7 @@ class E2eeCryptoManager(context: Context) {
                 EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
                 EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
             )
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             Log.w(TAG, "EncryptedSharedPreferences fallback to private prefs: ${e.message}")
             appContext.getSharedPreferences(PREFS_FILE_FALLBACK, Context.MODE_PRIVATE)
         }

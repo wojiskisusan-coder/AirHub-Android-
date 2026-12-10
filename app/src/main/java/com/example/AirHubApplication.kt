@@ -12,8 +12,18 @@ class AirHubApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        NotificationChannels.ensureCreated(this)
-        UnreadCatchUpScheduler.ensureHourlyScheduled(this)
+
+        try {
+            NotificationChannels.ensureCreated(this)
+        } catch (t: Throwable) {
+            android.util.Log.e("AirHubApplication", "Failed to create notification channels", t)
+        }
+
+        try {
+            UnreadCatchUpScheduler.ensureHourlyScheduled(this)
+        } catch (t: Throwable) {
+            android.util.Log.e("AirHubApplication", "Failed to schedule unread catch-up", t)
+        }
 
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityStarted(activity: Activity) {

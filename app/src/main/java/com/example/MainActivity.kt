@@ -50,7 +50,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        pendingRouteTarget = extractTargetFromIntent(intent)
+        pendingRouteTarget = runCatching { extractTargetFromIntent(intent) }.getOrNull()
 
         setContent {
             AirHubNativeApp(
@@ -64,7 +64,7 @@ class MainActivity : ComponentActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        extractTargetFromIntent(intent)?.let { target ->
+        runCatching { extractTargetFromIntent(intent) }.getOrNull()?.let { target ->
             pendingRouteTarget = target
         }
     }

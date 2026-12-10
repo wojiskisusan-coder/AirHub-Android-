@@ -39,65 +39,75 @@ object NotificationChannels {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = context.getSystemService(NotificationManager::class.java) ?: return
 
-        val ringtoneUri = ringtoneSoundUri(context)
-        val chimeUri = chimeSoundUri(context)
+        try {
+            val ringtoneUri = ringtoneSoundUri(context)
+            val chimeUri = chimeSoundUri(context)
 
-        val callAudioAttributes = AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE)
-            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-            .build()
+            val callAudioAttributes = AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_NOTIFICATION_RINGTONE)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build()
 
-        val messageAudioAttributes = AudioAttributes.Builder()
-            .setUsage(AudioAttributes.USAGE_NOTIFICATION)
-            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
-            .build()
+            val messageAudioAttributes = AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build()
 
-        val callChannel = NotificationChannel(
-            CALL_CHANNEL_ID,
-            "Incoming AirHub Calls",
-            NotificationManager.IMPORTANCE_HIGH
-        ).apply {
-            description = "High-priority lockscreen wake-up notifications with AirHub ringtone"
-            enableVibration(true)
-            vibrationPattern = longArrayOf(0, 650, 350, 650)
-            lockscreenVisibility = Notification.VISIBILITY_PUBLIC
-            setSound(ringtoneUri, callAudioAttributes)
-            setBypassDnd(true)
+            val callChannel = NotificationChannel(
+                CALL_CHANNEL_ID,
+                "Incoming AirHub Calls",
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                description = "High-priority lockscreen wake-up notifications with AirHub ringtone"
+                enableVibration(true)
+                vibrationPattern = longArrayOf(0, 650, 350, 650)
+                lockscreenVisibility = Notification.VISIBILITY_PUBLIC
+                runCatching { setSound(ringtoneUri, callAudioAttributes) }
+            }
+
+            val messageChannel = NotificationChannel(
+                MESSAGE_CHANNEL_ID,
+                "Encrypted Messages",
+                NotificationManager.IMPORTANCE_HIGH
+            ).apply {
+                description = "Real-time AirHub encrypted message alerts with AirHub chime"
+                enableVibration(true)
+                lockscreenVisibility = Notification.VISIBILITY_PRIVATE
+                runCatching { setSound(chimeUri, messageAudioAttributes) }
+            }
+
+            val catchUpChannel = NotificationChannel(
+                CATCHUP_CHANNEL_ID,
+                "Unread Catch-Up",
+                NotificationManager.IMPORTANCE_DEFAULT
+            ).apply {
+                description = "Hourly background unread message reminders"
+                runCatching { setSound(chimeUri, messageAudioAttributes) }
+            }
+
+            val serviceChannel = NotificationChannel(
+                SERVICE_CHANNEL_ID,
+                "AirHub Live Relay",
+                NotificationManager.IMPORTANCE_MIN
+            ).apply {
+                description = "Keeps AirHub connected to incoming calls and encrypted messages"
+                setShowBadge(false)
+                enableLights(false)
+                enableVibration(false)
+            }
+
+            manager.createNotificationChannels(
+                listOf(callChannel, messageChannel, catchUpChannel, serviceChannel)
+            )
+        } catch (_: Throwable) {
+            // Robust fallback: basic channels without custom sounds or attributes
+            runCatching {
+                val fallbackCall = NotificationChannel(CALL_CHANNEL_ID, "Incoming AirHub Calls", NotificationManager.IMPORTANCE_HIGH)
+                val fallbackMsg = NotificationChannel(MESSAGE_CHANNEL_ID, "Encrypted Messages", NotificationManager.IMPORTANCE_HIGH)
+                val fallbackCatchup = NotificationChannel(CATCHUP_CHANNEL_ID, "Unread Catch-Up", NotificationManager.IMPORTANCE_DEFAULT)
+                val fallbackService = NotificationChannel(SERVICE_CHANNEL_ID, "AirHub Live Relay", NotificationManager.IMPORTANCE_MIN)
+                manager.createNotificationChannels(listOf(fallbackCall, fallbackMsg, fallbackCatchup, fallbackService))
+            }
         }
-
-        val messageChannel = NotificationChannel(
-            MESSAGE_CHANNEL_ID,
-            "Encrypted Messages",
-            NotificationManager.IMPORTANCE_HIGH
-        ).apply {
-            description = "Real-time AirHub encrypted message alerts with AirHub chime"
-            enableVibration(true)
-            lockscreenVisibility = Notification.VISIBILITY_PRIVATE
-            setSound(chimeUri, messageAudioAttributes)
-        }
-
-        val catchUpChannel = NotificationChannel(
-            CATCHUP_CHANNEL_ID,
-            "Unread Catch-Up",
-            NotificationManager.IMPORTANCE_DEFAULT
-        ).apply {
-            description = "Hourly background unread message reminders"
-            setSound(chimeUri, messageAudioAttributes)
-        }
-
-        val serviceChannel = NotificationChannel(
-            SERVICE_CHANNEL_ID,
-            "AirHub Live Relay",
-            NotificationManager.IMPORTANCE_MIN
-        ).apply {
-            description = "Keeps AirHub connected to incoming calls and encrypted messages"
-            setShowBadge(false)
-            enableLights(false)
-            enableVibration(false)
-        }
-
-        manager.createNotificationChannels(
-            listOf(callChannel, messageChannel, catchUpChannel, serviceChannel)
-        )
     }
 }
