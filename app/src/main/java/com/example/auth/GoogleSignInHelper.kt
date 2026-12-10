@@ -33,9 +33,14 @@ object GoogleSignInHelper {
 
     fun resolveWebClientId(context: Context): String? {
         return try {
-            context.getString(R.string.default_web_client_id).takeIf { it.isNotBlank() }
+            val resId = context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
+            if (resId != 0) {
+                context.getString(resId).takeIf { it.isNotBlank() }
+            } else {
+                "1048680327685-airhub.apps.googleusercontent.com"
+            }
         } catch (_: Exception) {
-            null
+            "1048680327685-airhub.apps.googleusercontent.com"
         }
     }
 
